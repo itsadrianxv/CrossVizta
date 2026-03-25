@@ -64,14 +64,12 @@ class BuildMarkdownTests(unittest.TestCase):
                 self_ref="#/pictures/0",
                 asset_path=Path("paper_assets/paper-picture-1.png"),
                 caption="Intersection heatmap",
-                description="Dense traffic is moving east-west with waiting pedestrians.",
             ),
             module.PictureRecord(
                 index=2,
                 self_ref="#/pictures/1",
                 asset_path=Path("paper_assets/paper-picture-2.png"),
                 caption="",
-                description="",
             ),
         ]
 
@@ -81,14 +79,30 @@ class BuildMarkdownTests(unittest.TestCase):
         self.assertIn("### Image 1", final_markdown)
         self.assertIn("![Image 1](paper_assets/paper-picture-1.png)", final_markdown)
         self.assertIn("**Caption:** Intersection heatmap", final_markdown)
-        self.assertIn(
-            "**Description:** Dense traffic is moving east-west with waiting pedestrians.",
-            final_markdown,
-        )
         self.assertIn("**Docling ref:** `#/pictures/0`", final_markdown)
         self.assertIn("### Image 2", final_markdown)
         self.assertIn("No caption extracted.", final_markdown)
-        self.assertIn("No AI description generated.", final_markdown)
+        self.assertNotIn("**Description:**", final_markdown)
+
+
+class ParseArgsTests(unittest.TestCase):
+    def test_rejects_enable_picture_description_flag(self):
+        module = load_module()
+
+        with patch.object(sys, "argv", ["convert_pdfs_to_markdown.py", "--enable-picture-description"]):
+            with self.assertRaises(SystemExit) as error:
+                module.parse_args()
+
+        self.assertEqual(error.exception.code, 2)
+
+    def test_rejects_picture_prompt_flag(self):
+        module = load_module()
+
+        with patch.object(sys, "argv", ["convert_pdfs_to_markdown.py", "--picture-prompt", "prompt"]):
+            with self.assertRaises(SystemExit) as error:
+                module.parse_args()
+
+        self.assertEqual(error.exception.code, 2)
 
 
 class WindowsRuntimeAliasTests(unittest.TestCase):

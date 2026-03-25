@@ -1,6 +1,5 @@
 docling
 docling-parse
-huggingface-hub
 
 # Optional system dependency for --enable-ocr:
 # Install the Tesseract OCR CLI separately; it is not a pip package.

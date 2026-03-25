@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import argparse
-from copy import deepcopy
 from dataclasses import dataclass
 import hashlib
 import os
@@ -11,11 +10,6 @@ import sys
 import tempfile
 from typing import Iterable
 
-
-DEFAULT_PICTURE_PROMPT = (
-    "Describe the traffic scene in detail. "
-    "Focus on vehicles, pedestrians, interactions, and potential risks."
-)
 DEFAULT_DIRECTORY_PAIRS = (
     ("reference/pdf", "reference/markdown"),
     ("docs/pdf", "docs/markdown"),
@@ -38,7 +32,6 @@ class PictureRecord:
     self_ref: str
     asset_path: Path | None
     caption: str
-    description: str
 
 
 def contains_non_ascii(path_or_text: Path | str) -> bool:
@@ -157,16 +150,6 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=None,
         help="Directory that will receive generated Markdown files.",
-    )
-    parser.add_argument(
-        "--enable-picture-description",
-        action="store_true",
-        help="Enable Granite VLM picture descriptions.",
-    )
-    parser.add_argument(
-        "--picture-prompt",
-        default=DEFAULT_PICTURE_PROMPT,
-        help="Prompt used when Granite generates picture descriptions.",
     )
     parser.add_argument(
         "--enable-ocr",
@@ -317,19 +300,6 @@ def _derive_input_dir(output_dir: Path) -> Path:
     return output_dir.parent / "pdf"
 
 
-def patch_huggingface_symlink_support() -> None:
-    if os.name != "nt":
-        return
-
-    try:
-        import huggingface_hub.file_download as file_download
-    except ImportError:
-        return
-
-    file_download._are_symlinks_supported_in_dir.clear()
-    file_download.are_symlinks_supported = lambda cache_dir=None: False
-
-
 def _resolve_runtime_path(project_root: Path, path: Path | None) -> Path | None:
     if path is None:
         return None
@@ -393,8 +363,6 @@ def parse_ocr_languages(value: str) -> list[str]:
 def build_converter(
     *,
     project_root: Path,
-    enable_picture_description: bool,
-    picture_prompt: str,
     enable_ocr: bool,
     enable_table_structure: bool,
     force_backend_text: bool,
@@ -408,7 +376,6 @@ def build_converter(
     from docling.datamodel.pipeline_options import (
         PdfPipelineOptions,
         TesseractCliOcrOptions,
-        granite_picture_description,
     )
     from docling.document_converter import DocumentConverter, PdfFormatOption
 
@@ -418,7 +385,6 @@ def build_converter(
     pipeline_options.do_ocr = enable_ocr
     pipeline_options.do_table_structure = enable_table_structure
     pipeline_options.force_backend_text = force_backend_text
-    pipeline_options.do_picture_description = enable_picture_description
 
     if enable_ocr:
         resolved_tessdata_dir = resolve_tessdata_dir(project_root, tessdata_dir)
@@ -428,11 +394,6 @@ def build_converter(
             path=None if resolved_tessdata_dir is None else str(resolved_tessdata_dir),
             force_full_page_ocr=force_full_page_ocr,
         )
-
-    if enable_picture_description:
-        picture_description_options = deepcopy(granite_picture_description)
-        picture_description_options.prompt = picture_prompt
-        pipeline_options.picture_description_options = picture_description_options
 
     return DocumentConverter(
         format_options={
@@ -464,7 +425,6 @@ def export_picture_records(doc, pdf_stem: str, markdown_output_path: Path) -> li
                 self_ref=str(getattr(picture, "self_ref", f"#/pictures/{index - 1}")),
                 asset_path=asset_path,
                 caption=_safe_caption_text(picture, doc),
-                description=_safe_picture_description(picture),
             )
         )
 
@@ -500,13 +460,6 @@ def _safe_caption_text(picture, doc) -> str:
     return str(caption_text(doc=doc) or "").strip()
 
 
-def _safe_picture_description(picture) -> str:
-    meta = getattr(picture, "meta", None)
-    description = getattr(meta, "description", None)
-    text = getattr(description, "text", "")
-    return str(text or "").strip()
-
-
 def build_markdown(base_markdown: str, picture_records: Iterable[PictureRecord]) -> str:
     records = list(picture_records)
     cleaned_markdown = base_markdown.rstrip()
@@ -525,10 +478,6 @@ def build_markdown(base_markdown: str, picture_records: Iterable[PictureRecord])
         sections.append(f"**Docling ref:** `{record.self_ref}`")
         sections.append("")
         sections.append(f"**Caption:** {record.caption or 'No caption extracted.'}")
-        sections.append("")
-        sections.append(
-            f"**Description:** {record.description or 'No AI description generated.'}"
-        )
 
     sections.append("")
     return "\n".join(sections)
@@ -590,11 +539,8 @@ def main() -> int:
     print(f"Output directory: {config.output_dir}")
     print(f"Found {len(pdf_files)} PDF file(s).")
 
-    patch_huggingface_symlink_support()
     converter = build_converter(
         project_root=project_root,
-        enable_picture_description=args.enable_picture_description,
-        picture_prompt=args.picture_prompt,
         enable_ocr=args.enable_ocr,
         enable_table_structure=args.enable_table_structure,
         force_backend_text=not args.disable_backend_text,
