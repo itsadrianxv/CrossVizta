@@ -1,0 +1,317 @@
+{
+  "generated_at": "2026-03-25T04:27:38.977689+00:00",
+  "repo_root": "D:\\学业\\大三下\\数据可视化与人机交互\\交通数据可视化\\CrossVizta\\.worktrees\\codex\\theme-selection-insights",
+  "source_root": "D:\\学业\\大三下\\数据可视化与人机交互\\交通数据可视化\\CrossVizta",
+  "themes": {
+    "high-value": {
+      "theme": "high-value",
+      "label": "高价值场景可视分析",
+      "dataset_dir": "D:\\学业\\大三下\\数据可视化与人机交互\\交通数据可视化\\CrossVizta\\data\\高价值场景可视分析",
+      "map_dir": "D:\\学业\\大三下\\数据可视化与人机交互\\交通数据可视化\\CrossVizta\\data\\高价值场景可视分析\\road10map",
+      "track_files": 10,
+      "dataset_size_bytes": 4300710863,
+      "dataset_size_gb": 4.005,
+      "field_names": [
+        "heading",
+        "id",
+        "is_moving",
+        "orientation",
+        "position",
+        "seq",
+        "shape",
+        "time_meas",
+        "type",
+        "velocity"
+      ],
+      "sampled_rows": 200000,
+      "sampled_unique_ids": 15745,
+      "sampled_unique_id_density": 0.0787,
+      "sampled_type_counts": {
+        "-1": 5912,
+        "1": 117993,
+        "10": 3397,
+        "2": 18487,
+        "3": 17947,
+        "4": 15225,
+        "6": 3972,
+        "7": 17067
+      },
+      "sampled_moving_ratio": 0.4081,
+      "velocity_summary": {
+        "mean": 2.5916,
+        "pstdev": 4.1501,
+        "max": 42.6925
+      },
+      "position_bbox": {
+        "min_x": -243.8175,
+        "max_x": 95.0628,
+        "min_y": -350.5487,
+        "max_y": 33.5085
+      },
+      "shape_summary": {
+        "mean_length": 3.9053,
+        "mean_width": 1.6029
+      },
+      "time_range": {
+        "start_microseconds": 1681316587212111,
+        "end_microseconds": 1681400333699776,
+        "start_iso": "2023-04-12T16:23:07.212111+00:00",
+        "end_iso": "2023-04-13T15:38:53.699776+00:00",
+        "duration_hours": 23.262913
+      },
+      "map_summary": {
+        "total_features": 440,
+        "geometry_type_counts": {
+          "LineString": 421,
+          "Point": 12,
+          "Polygon": 7
+        },
+        "files": [
+          {
+            "file": "boundaryroad10.geojson",
+            "feature_count": 193,
+            "geometry_type_counts": {
+              "LineString": 193
+            }
+          },
+          {
+            "file": "crosswalkroad10.geojson",
+            "feature_count": 7,
+            "geometry_type_counts": {
+              "Polygon": 7
+            }
+          },
+          {
+            "file": "laneroad10.geojson",
+            "feature_count": 217,
+            "geometry_type_counts": {
+              "LineString": 217
+            }
+          },
+          {
+            "file": "signalroad10.geojson",
+            "feature_count": 12,
+            "geometry_type_counts": {
+              "Point": 12
+            }
+          },
+          {
+            "file": "stoplineroad10.geojson",
+            "feature_count": 11,
+            "geometry_type_counts": {
+              "LineString": 11
+            }
+          }
+        ],
+        "topology_complexity_band": "compact_intersection"
+      }
+    },
+    "portrait": {
+      "theme": "portrait",
+      "label": "车辆驾驶画像可视分析",
+      "dataset_dir": "D:\\学业\\大三下\\数据可视化与人机交互\\交通数据可视化\\CrossVizta\\data\\车辆驾驶画像可视分析",
+      "map_dir": "D:\\学业\\大三下\\数据可视化与人机交互\\交通数据可视化\\CrossVizta\\data\\车辆驾驶画像可视分析\\road2-12-9road",
+      "track_files": 10,
+      "dataset_size_bytes": 2895124476,
+      "dataset_size_gb": 2.696,
+      "field_names": [
+        "heading",
+        "id",
+        "is_moving",
+        "orientation",
+        "position",
+        "seq",
+        "shape",
+        "time_meas",
+        "type",
+        "velocity"
+      ],
+      "sampled_rows": 200000,
+      "sampled_unique_ids": 25931,
+      "sampled_unique_id_density": 0.1297,
+      "sampled_type_counts": {
+        "-1": 6118,
+        "1": 125223,
+        "10": 1971,
+        "2": 23139,
+        "3": 28324,
+        "4": 1533,
+        "6": 1802,
+        "7": 11890
+      },
+      "sampled_moving_ratio": 0.4558,
+      "velocity_summary": {
+        "mean": 2.7421,
+        "pstdev": 3.988,
+        "max": 26.0029
+      },
+      "position_bbox": {
+        "min_x": -443.3968,
+        "max_x": 399.3005,
+        "min_y": -635.5664,
+        "max_y": 89.2162
+      },
+      "shape_summary": {
+        "mean_length": 3.4323,
+        "mean_width": 1.487
+      },
+      "time_range": {
+        "start_microseconds": 1681344115999653,
+        "end_microseconds": 1681347587899878,
+        "start_iso": "2023-04-13T00:01:55.999653+00:00",
+        "end_iso": "2023-04-13T00:59:47.899878+00:00",
+        "duration_hours": 0.964417
+      },
+      "map_summary": {
+        "total_features": 1605,
+        "geometry_type_counts": {
+          "LineString": 1503,
+          "Point": 65,
+          "Polygon": 37
+        },
+        "files": [
+          {
+            "file": "boundaryroad_with9road.geojson",
+            "feature_count": 692,
+            "geometry_type_counts": {
+              "LineString": 692
+            }
+          },
+          {
+            "file": "crosswalkroad_with9road.geojson",
+            "feature_count": 37,
+            "geometry_type_counts": {
+              "Polygon": 37
+            }
+          },
+          {
+            "file": "laneroad_with9road.geojson",
+            "feature_count": 770,
+            "geometry_type_counts": {
+              "LineString": 770
+            }
+          },
+          {
+            "file": "signalroad_with9road.geojson",
+            "feature_count": 65,
+            "geometry_type_counts": {
+              "Point": 65
+            }
+          },
+          {
+            "file": "stoplineroad_with9road.geojson",
+            "feature_count": 41,
+            "geometry_type_counts": {
+              "LineString": 41
+            }
+          }
+        ],
+        "topology_complexity_band": "large_corridor_network"
+      }
+    },
+    "state": {
+      "theme": "state",
+      "label": "交通态势可视分析",
+      "dataset_dir": "D:\\学业\\大三下\\数据可视化与人机交互\\交通数据可视化\\CrossVizta\\data\\交通态势可视分析",
+      "map_dir": "D:\\学业\\大三下\\数据可视化与人机交互\\交通数据可视化\\CrossVizta\\data\\交通态势可视分析\\road2-12-9road",
+      "track_files": 10,
+      "dataset_size_bytes": 4816877422,
+      "dataset_size_gb": 4.486,
+      "field_names": [
+        "heading",
+        "id",
+        "is_moving",
+        "ms_no",
+        "orientation",
+        "position",
+        "seq",
+        "shape",
+        "time_meas",
+        "type",
+        "velocity"
+      ],
+      "sampled_rows": 200000,
+      "sampled_unique_ids": 25419,
+      "sampled_unique_id_density": 0.1271,
+      "sampled_type_counts": {
+        "-1": 5496,
+        "1": 124829,
+        "10": 2378,
+        "2": 19481,
+        "3": 29898,
+        "4": 2725,
+        "6": 2916,
+        "7": 12277
+      },
+      "sampled_moving_ratio": 0.4284,
+      "velocity_summary": {
+        "mean": 2.8126,
+        "pstdev": 4.1288,
+        "max": 30.1775
+      },
+      "position_bbox": {
+        "min_x": -444.575,
+        "max_x": 399.5272,
+        "min_y": -634.5812,
+        "max_y": 89.6033
+      },
+      "shape_summary": {
+        "mean_length": 3.517,
+        "mean_width": 1.5063
+      },
+      "time_range": {
+        "start_microseconds": 1681340612599549,
+        "end_microseconds": 1681372798599636,
+        "start_iso": "2023-04-12T23:03:32.599549+00:00",
+        "end_iso": "2023-04-13T07:59:58.599636+00:00",
+        "duration_hours": 8.940556
+      },
+      "map_summary": {
+        "total_features": 1605,
+        "geometry_type_counts": {
+          "LineString": 1503,
+          "Point": 65,
+          "Polygon": 37
+        },
+        "files": [
+          {
+            "file": "boundaryroad_with9road.geojson",
+            "feature_count": 692,
+            "geometry_type_counts": {
+              "LineString": 692
+            }
+          },
+          {
+            "file": "crosswalkroad_with9road.geojson",
+            "feature_count": 37,
+            "geometry_type_counts": {
+              "Polygon": 37
+            }
+          },
+          {
+            "file": "laneroad_with9road.geojson",
+            "feature_count": 770,
+            "geometry_type_counts": {
+              "LineString": 770
+            }
+          },
+          {
+            "file": "signalroad_with9road.geojson",
+            "feature_count": 65,
+            "geometry_type_counts": {
+              "Point": 65
+            }
+          },
+          {
+            "file": "stoplineroad_with9road.geojson",
+            "feature_count": 41,
+            "geometry_type_counts": {
+              "LineString": 41
+            }
+          }
+        ],
+        "topology_complexity_band": "large_corridor_network"
+      }
+    }
+  }
+}

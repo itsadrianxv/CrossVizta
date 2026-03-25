@@ -1,0 +1,256 @@
+{
+  "generated_at": "2026-03-25T04:27:52.376580+00:00",
+  "weights": {
+    "time_to_high_grade": 0.25,
+    "visualization_feasibility": 0.2,
+    "parallel_development": 0.2,
+    "reference_acceleration": 0.15,
+    "implementation_ease": 0.1,
+    "git_collaboration": 0.1
+  },
+  "themes": [
+    {
+      "theme": "high-value",
+      "label": "高价值场景可视分析",
+      "weighted_score": 4.4246,
+      "difficulty_level": 2.116,
+      "criteria": {
+        "time_to_high_grade": {
+          "score": 4.337,
+          "evidence": "可视化表现 4.712、参考加速 4.05、实现效率 3.884、协作效率 4.421"
+        },
+        "visualization_feasibility": {
+          "score": 4.712,
+          "evidence": "场景/故事密度信号 5.0，地图拓扑 440 个要素，参考视图模式 8 个"
+        },
+        "parallel_development": {
+          "score": 4.8,
+          "evidence": "可拆分工作流 5 条，地图复杂度 compact_intersection，范例支撑 2 篇"
+        },
+        "reference_acceleration": {
+          "score": 4.05,
+          "evidence": "1 篇强相关范例、1 篇混合范例、8 个可复用分析/界面模式"
+        },
+        "implementation_ease": {
+          "score": 3.884,
+          "evidence": "数据量 4.005 GB，时间跨度 23.262913 小时，地图要素 440 个"
+        },
+        "git_collaboration": {
+          "score": 4.421,
+          "evidence": "并行开发得分 4.8，实现难度逆向得分 3.884，参考加速得分 4.05"
+        }
+      },
+      "team_split": [
+        "成员 1：数据清洗与候选场景规则引擎",
+        "成员 2：场景回放与地图图层封装",
+        "成员 3：高价值场景统计视图与交互筛选",
+        "成员 4：故事化分析面板与对比视图",
+        "成员 5：整合文案、打磨演示与答辩材料"
+      ]
+    },
+    {
+      "theme": "portrait",
+      "label": "车辆驾驶画像可视分析",
+      "weighted_score": 4.1504,
+      "difficulty_level": 1.279,
+      "criteria": {
+        "time_to_high_grade": {
+          "score": 4.278,
+          "evidence": "可视化表现 4.294、参考加速 4.05、实现效率 4.721、协作效率 4.025"
+        },
+        "visualization_feasibility": {
+          "score": 4.294,
+          "evidence": "场景/故事密度信号 5.0，地图拓扑 1605 个要素，参考视图模式 11 个"
+        },
+        "parallel_development": {
+          "score": 3.7,
+          "evidence": "可拆分工作流 4 条，地图复杂度 large_corridor_network，范例支撑 2 篇"
+        },
+        "reference_acceleration": {
+          "score": 4.05,
+          "evidence": "1 篇强相关范例、1 篇混合范例、11 个可复用分析/界面模式"
+        },
+        "implementation_ease": {
+          "score": 4.721,
+          "evidence": "数据量 2.696 GB，时间跨度 0.964417 小时，地图要素 1605 个"
+        },
+        "git_collaboration": {
+          "score": 4.025,
+          "evidence": "并行开发得分 3.7，实现难度逆向得分 4.721，参考加速得分 4.05"
+        }
+      },
+      "team_split": [
+        "成员 1：车道匹配与轨迹摘要特征",
+        "成员 2：驾驶标签与评分模型",
+        "成员 3：个体-群体画像对比视图",
+        "成员 4：回放、筛选、联动交互",
+        "成员 5：案例分析、报告和答辩材料"
+      ]
+    },
+    {
+      "theme": "state",
+      "label": "交通态势可视分析",
+      "weighted_score": 3.9202,
+      "difficulty_level": 2.886,
+      "criteria": {
+        "time_to_high_grade": {
+          "score": 3.995,
+          "evidence": "可视化表现 4.246、参考加速 4.5、实现效率 3.114、协作效率 3.659"
+        },
+        "visualization_feasibility": {
+          "score": 4.246,
+          "evidence": "场景/故事密度信号 5.0，地图拓扑 1605 个要素，参考视图模式 9 个"
+        },
+        "parallel_development": {
+          "score": 3.6,
+          "evidence": "可拆分工作流 4 条，地图复杂度 large_corridor_network，范例支撑 3 篇"
+        },
+        "reference_acceleration": {
+          "score": 4.5,
+          "evidence": "1 篇强相关范例、2 篇混合范例、9 个可复用分析/界面模式"
+        },
+        "implementation_ease": {
+          "score": 3.114,
+          "evidence": "数据量 4.486 GB，时间跨度 8.940556 小时，地图要素 1605 个"
+        },
+        "git_collaboration": {
+          "score": 3.659,
+          "evidence": "并行开发得分 3.6，实现难度逆向得分 3.114，参考加速得分 4.5"
+        }
+      },
+      "team_split": [
+        "成员 1：时空聚合与流量指标计算",
+        "成员 2：拥堵窗口与道路健康度",
+        "成员 3：态势总览与趋势视图",
+        "成员 4：空间热点、断面与联动筛选",
+        "成员 5：结果解释、报告和答辩材料"
+      ]
+    }
+  ],
+  "overall_ranking": [
+    {
+      "theme": "high-value",
+      "label": "高价值场景可视分析",
+      "weighted_score": 4.4246
+    },
+    {
+      "theme": "portrait",
+      "label": "车辆驾驶画像可视分析",
+      "weighted_score": 4.1504
+    },
+    {
+      "theme": "state",
+      "label": "交通态势可视分析",
+      "weighted_score": 3.9202
+    }
+  ],
+  "recommended_theme": "high-value",
+  "backup_theme": "portrait",
+  "rankings": {
+    "difficulty_easiest_first": [
+      {
+        "theme": "portrait",
+        "label": "车辆驾驶画像可视分析",
+        "implementation_ease_score": 4.721,
+        "difficulty_level": 1.279
+      },
+      {
+        "theme": "high-value",
+        "label": "高价值场景可视分析",
+        "implementation_ease_score": 3.884,
+        "difficulty_level": 2.116
+      },
+      {
+        "theme": "state",
+        "label": "交通态势可视分析",
+        "implementation_ease_score": 3.114,
+        "difficulty_level": 2.886
+      }
+    ],
+    "visualization_feasibility": [
+      {
+        "theme": "high-value",
+        "label": "高价值场景可视分析",
+        "score": 4.712
+      },
+      {
+        "theme": "portrait",
+        "label": "车辆驾驶画像可视分析",
+        "score": 4.294
+      },
+      {
+        "theme": "state",
+        "label": "交通态势可视分析",
+        "score": 4.246
+      }
+    ],
+    "parallel_development": [
+      {
+        "theme": "high-value",
+        "label": "高价值场景可视分析",
+        "score": 4.8
+      },
+      {
+        "theme": "portrait",
+        "label": "车辆驾驶画像可视分析",
+        "score": 3.7
+      },
+      {
+        "theme": "state",
+        "label": "交通态势可视分析",
+        "score": 3.6
+      }
+    ],
+    "reference_acceleration": [
+      {
+        "theme": "state",
+        "label": "交通态势可视分析",
+        "score": 4.5
+      },
+      {
+        "theme": "high-value",
+        "label": "高价值场景可视分析",
+        "score": 4.05
+      },
+      {
+        "theme": "portrait",
+        "label": "车辆驾驶画像可视分析",
+        "score": 4.05
+      }
+    ],
+    "git_collaboration": [
+      {
+        "theme": "high-value",
+        "label": "高价值场景可视分析",
+        "score": 4.421
+      },
+      {
+        "theme": "portrait",
+        "label": "车辆驾驶画像可视分析",
+        "score": 4.025
+      },
+      {
+        "theme": "state",
+        "label": "交通态势可视分析",
+        "score": 3.659
+      }
+    ],
+    "time_to_high_grade": [
+      {
+        "theme": "high-value",
+        "label": "高价值场景可视分析",
+        "score": 4.337
+      },
+      {
+        "theme": "portrait",
+        "label": "车辆驾驶画像可视分析",
+        "score": 4.278
+      },
+      {
+        "theme": "state",
+        "label": "交通态势可视分析",
+        "score": 3.995
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+theme,label,weighted_score,time_to_high_grade,visualization_feasibility,parallel_development,reference_acceleration,implementation_ease,git_collaboration,difficulty_level
+high-value,高价值场景可视分析,4.4246,4.337,4.712,4.8,4.05,3.884,4.421,2.116
+portrait,车辆驾驶画像可视分析,4.1504,4.278,4.294,3.7,4.05,4.721,4.025,1.279
+state,交通态势可视分析,3.9202,3.995,4.246,3.6,4.5,3.114,3.659,2.886
